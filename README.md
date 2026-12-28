@@ -2,7 +2,7 @@
 
 A cloud-hosted full-stack application demonstrating Docker containerization and centralized observability.
 
-Part of the [DevOps Dojo CV Challenge](https://github.com/The-DevOps-Dojo/cv-challenge01). See the [project requirements](docs/REQUIREMENTS.md) for the challenge requirements.
+Part of the [DevOps Dojo CV Challenge](https://github.com/The-DevOps-Dojo/cv-challenge01). See [project requirements](docs/REQUIREMENTS.md) for the challenge requirements.
 
 
 ## Project Overview
@@ -22,29 +22,9 @@ The deployment includes:
 
 ## Architecture
 
-```mermaid
-flowchart TB
-    User[Users] --> DNS[Domain / DNS]
-    DNS --> NPM[Nginx Proxy Manager]
+![architecture_diagram](./docs/img/architecture_diagram.png)
 
-    subgraph APP[Application stack]
-        NPM --> Frontend[React frontend]
-        NPM --> API[FastAPI backend]
-        NPM --> Adminer[Adminer]
-        API --> DB[(PostgreSQL)]
-    end
-
-    subgraph OBS[Monitoring stack]
-        Alloy[Grafana Alloy] --> Prometheus[Prometheus]
-        Alloy --> Loki[Loki]
-        Grafana[Grafana] --> Prometheus
-        Grafana --> Loki
-    end
-
-    NPM -. "shared-network" .- Grafana
-```
-
-The application and monitoring services run in separate Docker Compose projects and communicate over the external `shared-network`. Nginx Proxy Manager provides the public entry point to the application and selected monitoring interfaces.
+The application and monitoring services run in separate Docker Compose projects and communicate over an external docker network. Nginx Proxy Manager provides the public entry point to the application and selected monitoring interfaces.
 
 ## Technology stack
 
