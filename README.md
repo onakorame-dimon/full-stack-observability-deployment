@@ -140,4 +140,4 @@ docker compose -f mon-docker-compose.yaml down
 ## Additional Documentation
 
 - [Challenges and project reflections](docs)
-- [Medium article]() on how I accomplished the project
+- [Medium article](https://medium.com/@dimonjerry/deploying-a-full-stack-application-with-docker-compose-and-centralized-observability-62411ca41a22?postPublishedType=initial) on how I accomplished the project
