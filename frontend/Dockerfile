@@ -29,8 +29,7 @@ RUN npm run build
 # Stage 2: Prepare Nginx to Serve Static Files
 # =========================================
 
-# TODO: Is this the right image?
-FROM nginxinc/nginx-unprivileged:${NGINX_VERSION} AS runner
+FROM nginx/nginx-unprivileged:trixie-perl AS runner
 
 # Copy custom Nginx config
 COPY nginx.conf /etc/nginx/nginx.conf
